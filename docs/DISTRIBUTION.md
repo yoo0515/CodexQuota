@@ -20,7 +20,7 @@ For trusted preview users, provide checksums, clear signing disclosure and sourc
 4. Create an archive, submit using `xcrun notarytool` with credentials stored in Keychain, inspect its result and fix any rejection. Staple successful tickets with `xcrun stapler`, then verify with `spctl --assess`. Do not put signing credentials in Git or ask users to paste them into issues.
 5. Repackage, checksum and manually upload only after owner approval. App Store distribution needs a separate private-API-free build and a fresh review of sandbox/service requirements.
 
-No upload, certificate use or notarization has been attempted by these scripts. CI only builds and tests; it has read-only repository permissions and no release/token secrets. The GitHub-provided `actions/checkout@v4` is a CI-only upstream action; review/pin it before enabling CI under stricter supply-chain requirements.
+No upload, certificate use or notarization has been attempted by these scripts. CI only builds and tests; it has read-only repository permissions and no release/token secrets. The GitHub-provided checkout action is pinned to the v7.0.1 commit and uses Node.js 24. It is a CI-only dependency, not part of the app. See [CI coverage](CI.md) for the supported runner matrix and remaining older-OS validation.
 
 ## Evidence and limits
 

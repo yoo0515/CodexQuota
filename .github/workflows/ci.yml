@@ -4,14 +4,27 @@ permissions:
   contents: read
 jobs:
   verify:
+    timeout-minutes: 20
     strategy:
+      # Keep all platform results visible even if another matrix job fails.
+      fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        # macOS 14 is no longer a supported GitHub-hosted runner.
+        # Exercise both chip architectures and a newer OS with supported labels.
+        os: [macos-15, macos-15-intel, macos-26]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node.js 24
         with:
           persist-credentials: false
-      - run: bash scripts/test.sh
-      - run: bash scripts/build.sh
-      - run: bash scripts/scan-sensitive.sh
+      - name: Show runner environment
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+      - name: Run offline tests
+        run: bash scripts/test.sh
+      - name: Build universal app
+        run: bash scripts/build.sh
+      - name: Scan source and app for sensitive data
+        run: bash scripts/scan-sensitive.sh
