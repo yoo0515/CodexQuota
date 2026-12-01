@@ -35,7 +35,7 @@ README.md (English), README.zh-CN.md, installation, use, privacy, troubleshootin
 
 ## 6. App icon
 
-Original dark macOS-style tile with mint dual segmented battery tracks. PNG and ICNS included, backed by an editable AppKit drawing script. Inspected visually and bundled in Info.plist; no third-party logo or image asset is used.
+Original pure-white macOS-style tile with a single three-cell battery, two filled cells and a pink-to-purple gradient. PNG and ICNS included, backed by an editable AppKit drawing script. Inspected visually and bundled in Info.plist; no third-party logo or image asset is used.
 
 ## 7. Automatic startup, refresh, errors and uninstall
 

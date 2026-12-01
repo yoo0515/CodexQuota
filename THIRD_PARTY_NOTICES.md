@@ -34,4 +34,4 @@ SOFTWARE.
 
 ## Original assets
 
-The dual-battery icon is an original geometric design rendered by `scripts/GenerateIcon.swift`. The PNG, ICNS and generator are covered by the project's MIT license. No OpenAI or Apple logos, icon packs, fonts, generated third-party artwork or CountdownTimer code are bundled. CountdownTimer was a conceptual reference supplied in the original requirements; its source was not copied.
+The three-cell battery icon is an original geometric design rendered by `scripts/GenerateIcon.swift`. The PNG, ICNS and generator are covered by the project's MIT license. No OpenAI or Apple logos, icon packs, fonts, generated third-party artwork or CountdownTimer code are bundled. CountdownTimer was a conceptual reference supplied in the original requirements; its source was not copied.

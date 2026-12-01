@@ -1,27 +1,44 @@
 import AppKit
 import Foundation
+
 let output = CommandLine.arguments[1]
-let image = NSImage(size: NSSize(width: 1024, height: 1024))
-image.lockFocus()
-let tile = NSBezierPath(roundedRect: NSRect(x: 74, y: 74, width: 876, height: 876), xRadius: 200, yRadius: 200)
-NSGradient(starting: NSColor(red: 0.14, green: 0.20, blue: 0.29, alpha: 1), ending: NSColor(red: 0.035, green: 0.065, blue: 0.12, alpha: 1))!.draw(in: tile, angle: -75)
-NSColor(white: 1, alpha: 0.13).setStroke(); tile.lineWidth = 3; tile.stroke()
-// Two inset battery tracks, five segments each. No text or third-party brand mark.
-for (row, filled) in [4, 3].enumerated() {
-    let y = CGFloat(555 - row * 210)
-    let track = NSBezierPath(roundedRect: NSRect(x: 230, y: y, width: 532, height: 144), xRadius: 39, yRadius: 39)
-    NSColor(white: 0.01, alpha: 0.35).setFill(); track.fill()
-    NSColor(white: 1, alpha: 0.22).setStroke(); track.lineWidth = 4; track.stroke()
-    for index in 0..<5 {
-        let rect = NSRect(x: 249 + CGFloat(index) * 99, y: y + 20, width: 86, height: 104)
-        let segment = NSBezierPath(roundedRect: rect, xRadius: 19, yRadius: 19)
-        if index < filled {
-            NSGradient(starting: NSColor(red: 0.32, green: 0.97, blue: 0.77, alpha: 1), ending: NSColor(red: 0.08, green: 0.70, blue: 0.67, alpha: 1))!.draw(in: segment, angle: -90)
-        } else { NSColor(white: 1, alpha: 0.09).setFill(); segment.fill() }
+let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1024, pixelsHigh: 1024,
+    bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+    colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+NSGraphicsContext.saveGraphicsState()
+NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+let tile = NSBezierPath(roundedRect: NSRect(x: 64, y: 64, width: 896, height: 896), xRadius: 200, yRadius: 200)
+NSColor.white.setFill()
+tile.fill()
+
+// Single three-cell battery. Two charged cells share one continuous pink–purple gradient.
+let pink = NSColor(red: 0.94, green: 0.55, blue: 0.76, alpha: 1)
+let purple = NSColor(red: 0.62, green: 0.43, blue: 0.88, alpha: 1)
+let gradient = NSGradient(starting: pink, ending: purple)!
+let body = NSRect(x: 200, y: 349, width: 590, height: 326)
+let outline = NSBezierPath(roundedRect: body, xRadius: 70, yRadius: 70)
+outline.lineWidth = 14
+NSGraphicsContext.saveGraphicsState()
+let ring = NSBezierPath(roundedRect: body.insetBy(dx: -7, dy: -7), xRadius: 77, yRadius: 77)
+ring.append(NSBezierPath(roundedRect: body.insetBy(dx: 7, dy: 7), xRadius: 63, yRadius: 63))
+ring.windingRule = .evenOdd
+ring.addClip()
+gradient.draw(in: NSBezierPath(rect: body.insetBy(dx: -7, dy: -7)), angle: -20)
+NSGraphicsContext.restoreGraphicsState()
+
+for index in 0..<3 {
+    let cell = NSBezierPath(roundedRect: NSRect(x: 229 + CGFloat(index) * 180, y: 378, width: 166, height: 268), xRadius: 40, yRadius: 40)
+    if index < 2 {
+        NSGraphicsContext.saveGraphicsState()
+        cell.addClip()
+        gradient.draw(in: NSBezierPath(rect: NSRect(x: 229, y: 378, width: 346, height: 268)), angle: -20)
+        NSGraphicsContext.restoreGraphicsState()
+    } else {
+        NSColor(red: 0.96, green: 0.94, blue: 0.98, alpha: 1).setFill()
+        cell.fill()
     }
-    NSColor(red: 0.25, green: 0.84, blue: 0.75, alpha: 0.8).setFill()
-    NSBezierPath(roundedRect: NSRect(x: 774, y: y + 49, width: 18, height: 46), xRadius: 8, yRadius: 8).fill()
 }
-image.unlockFocus()
-let bitmap = NSBitmapImageRep(data: image.tiffRepresentation!)!
+purple.setFill()
+NSBezierPath(roundedRect: NSRect(x: 811, y: 454, width: 28, height: 116), xRadius: 14, yRadius: 14).fill()
+NSGraphicsContext.restoreGraphicsState()
 try bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: output))
