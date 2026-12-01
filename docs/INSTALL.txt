@@ -1,0 +1,23 @@
+CodexQuota 0.1.0 — Early Preview / 早期预览
+
+1. Drag CodexQuota.app into Applications, then open it.
+   将 CodexQuota.app 拖到 Applications，再双击运行。
+2. Install and sign in to a compatible local Codex App/CLI first.
+   请先安装兼容的本机 Codex 并登录支持额度查询的 ChatGPT 账户。
+3. Automatic following and experimental Touch Bar are opt-in in 设置… (Settings).
+   自动跟随与实验性 Touch Bar 默认关闭，在“设置…”中开启。
+4. To uninstall, use 设置… → 卸载自动跟随并重置设置… , then move the app to Trash.
+   卸载：先在设置中卸载自动跟随并重置设置，再把 App 移到废纸篓。
+
+macOS 12+ target, universal arm64 / x86_64.
+Ad-hoc signed only; NOT Developer ID signed or notarized.
+仅 ad-hoc 签名，无 Developer ID 签名与 Apple 公证。macOS 可能阻止网络下载的包。
+If trusted, use System Settings → Privacy & Security → Open Anyway if offered.
+确认来源和校验值可信后，可按系统提示在“隐私与安全性”中选择“仍要打开”。
+Do not disable Gatekeeper globally. / 不要全局关闭 Gatekeeper。
+
+Independent project, not an official OpenAI app. / 独立项目，非 OpenAI 官方应用。
+Touch Bar uses private Apple APIs and may break after updates.
+Touch Bar 使用 Apple 私有接口，系统升级后可能失效。
+
+MIT license and third-party notices are included.

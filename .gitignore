@@ -1,0 +1,34 @@
+# Build and release products
+.build/
+dist/
+release/
+*.dmg
+*.zip
+*.dSYM/
+# Local IDE and OS state
+.DS_Store
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+.vscode/
+.idea/
+# Credentials and local diagnostic data
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.key
+*.pem
+auth.json
+credentials.json
+*.log
+*.crash
+.local/
+backups/
+
+# Python test/scanner caches and local agent state
+__pycache__/
+*.py[cod]
+.codex/
