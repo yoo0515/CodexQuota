@@ -7,8 +7,12 @@ A small native macOS app for monitoring Codex's 5-hour and weekly usage windows.
 
 **Independent community project. Not affiliated with, endorsed by, or an official product of OpenAI.** Version 0.1.0 is an early preview. The interface is currently Simplified Chinese; English documentation is provided.
 
-![Synthetic dashboard and Touch Bar layout preview](docs/screenshots/preview.png)
-*Rendered from the real quota view using synthetic values. This is a layout preview, not a photograph of Touch Bar hardware or a live account.*
+![Synthetic dashboard and Touch Bar layout preview](docs/screenshots/dashboard.png)
+*Actual running macOS app captured in offline demo mode. Values are synthetic; no account is connected. This is not a physical Touch Bar photograph.*
+
+## Why I built this
+
+Codex quota is easy to lose track of during focused work. Opening another screen to check usage interrupts that flow. CodexQuota keeps the two time windows visible, explains when they reset, and preserves the last useful reading during refreshes. This project explores native macOS interaction, resilient local JSON-RPC, and privacy-conscious release engineering. It is a small independent portfolio project, not an official OpenAI product.
 
 ## Features
 
